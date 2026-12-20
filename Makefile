@@ -2,6 +2,7 @@
 .PHONY: v1 v2 v3 run-v1 run-v2 run-v3
 .PHONY: test test-sha1 test-seq-v3
 .PHONY: run-test-sha1 run-test-seq-v3 run-tests
+.PHONY: benchmark
 # make hello always executes the recipe, even if a file named hello exists.
 
 CC = gcc-13
@@ -84,3 +85,10 @@ run-tests: run-test-sha1 run-test-seq-v3
 clean:
 	rm -f $(BUILD)/v1 $(BUILD)/v2 $(BUILD)/v3
 	rm -f $(BUILD)/test_sha1 $(BUILD)/test_seq_v3
+
+benchmark: all
+	for i in 1 2 3; do \
+		echo "========== RUN $$i =========="; \
+		$(MAKE) run-v1 run-v2 run-v3; \
+	done | tee benchmark_O0.txt
+
